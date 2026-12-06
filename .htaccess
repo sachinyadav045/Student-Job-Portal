@@ -1,0 +1,24 @@
+# 🚫 Disable Directory Browsing
+Options -Indexes
+
+# 🔒 Block Sensitive Files (Apache 2.4 Syntax)
+<FilesMatch "\.(env|sql|log|ini|sh|md|txt)$">
+    Require all denied
+</FilesMatch>
+
+# Specifically block config.php
+<Files "config.php">
+    Require all denied
+</Files>
+
+# ✨ Clean URLs & Rewrite Engine
+RewriteEngine On
+RewriteBase /portal_project/
+
+# 1. Agar folder/file nahi hai, par uska .php version exist karta hai
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+
+# 2. Toh .php extension hata de aur sahi file serve kar
+RewriteRule ^(.+)$ $1.php [L,QSA]
